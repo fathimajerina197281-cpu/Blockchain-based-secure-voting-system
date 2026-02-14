@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blockchain Voting System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            text-align: center;
+        }
+
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .admin {
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔒 Secure Voting System</h2>
+    <p>Select your candidate:</p>
+
+    <button onclick="castVote('Candidate A')">Vote for Candidate A</button>
+    <button onclick="castVote('Candidate B')">Vote for Candidate B</button>
+    <button onclick="castVote('Candidate C')">Vote for Candidate C</button>
+
+    <p id="result"></p>
+
+    <div class="admin">
+        <h3>Admin Panel</h3>
+        <button onclick="showResults()">Show Results</button>
+        <button onclick="resetVotes()">Reset Votes</button>
+        <p id="voteCount"></p>
+    </div>
+</div>
+
+<script>
+    // Initialize vote count if not exists
+    if (!localStorage.getItem("votes")) {
+        let votes = {
+            "Candidate A": 0,
+            "Candidate B": 0,
+            "Candidate C": 0
+        };
+        localStorage.setItem("votes", JSON.stringify(votes));
+    }
+
+    function castVote(candidate) {
+        if (localStorage.getItem("hasVoted")) {
+            document.getElementById("result").innerHTML =
+                "⚠ You have already voted!";
+            return;
+        }
+
+        let votes = JSON.parse(localStorage.getItem("votes"));
+        votes[candidate] += 1;
+
+        localStorage.setItem("votes", JSON.stringify(votes));
+        localStorage.setItem("hasVoted", "true");
+
+        let transactionID = "TXN" + Math.floor(Math.random() * 1000000);
+
+        document.getElementById("result").innerHTML =
+            "✅ Vote successfully recorded! <br>Transaction ID: " + transactionID;
+    }
+
+    function showResults() {
+        let votes = JSON.parse(localStorage.getItem("votes"));
+        document.getElementById("voteCount").innerHTML =
+            "Candidate A: " + votes["Candidate A"] + "<br>" +
+            "Candidate B: " + votes["Candidate B"] + "<br>" +
+            "Candidate C: " + votes["Candidate C"];
+    }
+
+    function resetVotes() {
+        localStorage.clear();
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
